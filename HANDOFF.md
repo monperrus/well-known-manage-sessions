@@ -31,6 +31,12 @@ them but never performs them.
 1. [agent] Re-run the prior-art search (it ages): IANA CSV
    <https://www.iana.org/assignments/well-known-uris/well-known-uris-1.csv>, WICG/proposals issues,
    w3c/webappsec issues, mozilla/WebKit standards-positions. → note the date and result here.
+   ✅ 2026-12-12: IANA CSV (117 entries) has no suffix matching session/logout/sign-out/revoke.
+   `gh search issues` for "manage-sessions", "sign out everywhere", "well-known logout",
+   "well-known sessions" in the four repos: no such proposal. Nearest neighbour, to cite as a
+   complementary defence: "TOTP-Based Session Cookies to defend against session hijacking"
+   (WICG/proposals#204, w3c/webappsec#673), which prevents cookie replay rather than helping users
+   end sessions. Re-run before step 6 if it is more than a month later.
 2. [human] W3C account linked to GitHub; join WICG, accepting the W3C Community Contributor License
    Agreement; check whether the employer is a W3C member (PROPOSING.md steps 1–2).
 3. [agent, after decision 2] `gh repo edit --visibility public`, enable GitHub Pages from the built
