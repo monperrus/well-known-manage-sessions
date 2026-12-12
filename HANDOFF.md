@@ -73,6 +73,8 @@ them but never performs them.
    its community forum, not as GitHub issues); editors of change-password and passkey-endpoints;
    post to public-webappsec@w3.org (PROPOSING.md steps 5–6).
    2026-12-12: all five drafted in OUTREACH.md, with the order to send them; none sent.
+   Wake `w-time-1a729b6f` (2026-12-28 10:00, role `well-known-manage-sessions`) reminds the operator
+   if A, B or E are still unsent.
 8. [agent] Track responses weekly with a `sched` job (project `well-known-sign-out-everywhere`) that
    lists new comments on the issues above; silent when none.
    ✅ 2026-12-12: `track-responses.py` reads `tracked-issues.txt`; sched job `s-7d18e8d4`
