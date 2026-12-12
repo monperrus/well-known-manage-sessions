@@ -1,6 +1,6 @@
 # Hand-off: take `/.well-known/manage-sessions` from private draft to a WICG proposal
 
-Whoever picks this up (a person or an agent): read this file, then README.md and PROPOSING.md.
+Whoever picks this up (a person or an agent): read this file, then README.md, EXPLAINER.md and PROPOSING.md.
 Mark each step done here, with the date and the evidence (link, commit, issue number).
 
 ## State on 2026-12-12
@@ -11,7 +11,7 @@ Mark each step done here, with the date and the evidence (link, commit, issue nu
   <https://monperrus.github.io/well-known-manage-sessions/>. Nothing has been posted anywhere;
   the proposal text in PROPOSING.md is a draft.
 - Prior art searched (IANA registry, WICG/proposals, w3c/webappsec, IETF datatracker, GitHub): none.
-- Name: `manage-sessions` (rationale in README.md), confirmed by the operator on 2026-12-12; the
+- Name: `manage-sessions` (rationale in EXPLAINER.md), confirmed by the operator on 2026-12-12; the
   GitHub repository is `well-known-manage-sessions`, the local checkout keeps its old directory name.
 - Related work in sibling repositories (for context, not part of this hand-off):
   - `../password-rotation/well-known.py` (private repository) is the reference client: it probes
@@ -59,11 +59,11 @@ them but never performs them.
    keep the path or go where any unknown path goes: without it all 14 hits were false
    positives; the rule is now in the spec's client requirements). 53 origins, 31 reliable:
    0 `manage-sessions`, 2 `change-password`, 1 `passkey-endpoints`.
-   Quoted in README.md and PROPOSING.md.
-5. [agent] Explainer section in README.md (WICG expects one): user problem, proposed solution,
+   Quoted in EXPLAINER.md and PROPOSING.md.
+5. [agent] Explainer (WICG expects one): user problem, proposed solution,
    alternatives considered, security/privacy self-review answers
    (<https://www.w3.org/TR/security-privacy-questionnaire/>).
-   ✅ 2026-12-12: README.md "Explainer" section.
+   ✅ 2026-12-12: EXPLAINER.md.
 6. [human] File the proposal issue at <https://github.com/WICG/proposals/issues/new/choose> with the
    text from PROPOSING.md (updated with steps 3–5). → record the issue number here.
 7. [human, agent drafts the messages] Ask for implementer interest: mozilla/standards-positions and

@@ -93,5 +93,5 @@ deploy it. Suggested label: Category: Security.
 
 I welcome feedback in this thread, but encourage you to file bugs against [the Explainer][explainer].
 
-[explainer]: https://github.com/monperrus/well-known-manage-sessions#explainer "A Well-Known URL for Managing Sessions: explainer"
+[explainer]: https://github.com/monperrus/well-known-manage-sessions/blob/main/EXPLAINER.md "A Well-Known URL for Managing Sessions: explainer"
 ````
