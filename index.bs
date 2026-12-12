@@ -1,0 +1,353 @@
+<pre class='metadata'>
+Title: A Well-Known URL for Managing Sessions
+Shortname: manage-sessions-url
+Level: None
+Status: w3c/UD
+Group: WICG
+Repository: monperrus/well-known-sign-out-everywhere
+URL: https://monperrus.github.io/well-known-sign-out-everywhere/
+Editor: Martin Monperrus, KTH Royal Institute of Technology https://www.kth.se/
+Abstract: This specification defines a well-known URL that sites can use
+ to make the page where users review and terminate their signed-in
+ sessions discoverable by tools. After session cookies are stolen, for
+ example by infostealer malware, this lets password managers, browsers
+ and incident-response tools take the user directly to the place where
+ every other session can be signed out, at every site, without per-site
+ knowledge.
+Complain About: accidental-2119 true
+Markup Shorthands: idl yes, markdown yes
+</pre>
+
+<pre class="anchors">
+text:Location; type:dfn; spec:rfc9110; url:https://www.rfc-editor.org/rfc/rfc9110#section-10.2.2
+text:refresh state; type:dfn; spec:html; url: https://html.spec.whatwg.org/multipage/semantics.html#attr-meta-http-equiv-refresh
+spec: RESPONSE-CODE-RELIABILITY; type:dfn; text: test the reliability of an origin's response status codes; url: https://w3c.github.io/webappsec-change-password-url/response-code-reliability.html#test-the-reliability-of-an-origins-response-status-codes
+</pre>
+
+<pre class="biblio">
+{
+    "HTTP-SEMANTICS": {
+        "aliasOf": "RFC9110"
+    },
+    "WELL-KNOWN": {
+        "aliasOf": "RFC8615"
+    },
+    "CHANGE-PASSWORD-URL": {
+        "authors": ["Ricky Mondello", "Theresa O'Connor"],
+        "href": "https://w3c.github.io/webappsec-change-password-url/",
+        "publisher": "W3C",
+        "status": "ED",
+        "title": "A Well-Known URL for Changing Passwords"
+    },
+    "PASSKEY-ENDPOINTS": {
+        "authors": ["Tim Cappalli", "Matthew Miller"],
+        "href": "https://w3c.github.io/webappsec-passkey-endpoints/",
+        "publisher": "W3C",
+        "status": "ED",
+        "title": "A Well-Known URL for Relying Party Passkey Endpoints"
+    },
+    "RESPONSE-CODE-RELIABILITY": {
+        "authors": ["Ricky Mondello", "Theresa O'Connor"],
+        "href": "https://w3c.github.io/webappsec-change-password-url/response-code-reliability.html",
+        "publisher": "W3C",
+        "status": "ED",
+        "title": "Detecting the reliability of HTTP status codes"
+    },
+    "GLOBAL-TOKEN-REVOCATION": {
+        "authors": ["Aaron Parecki"],
+        "href": "https://datatracker.ietf.org/doc/html/draft-parecki-oauth-global-token-revocation",
+        "publisher": "IETF",
+        "status": "Internet-Draft",
+        "title": "Global Token Revocation"
+    },
+    "CAEP": {
+        "authors": ["Atul Tulshibagwale", "Tim Cappalli", "Apoorva Deshpande"],
+        "href": "https://openid.net/specs/openid-caep-1_0-final.html",
+        "publisher": "OpenID Foundation",
+        "status": "Final",
+        "title": "OpenID Continuous Access Evaluation Profile 1.0"
+    },
+    "DBSC": {
+        "href": "https://w3c.github.io/webappsec-dbsc/",
+        "publisher": "W3C",
+        "status": "ED",
+        "title": "Device Bound Session Credentials"
+    }
+}
+</pre>
+
+<pre class="link-defaults">
+text:origin;        type:dfn;         spec:url;
+text:request;       type:dfn;         spec:fetch; for:/
+text:response;      type:dfn;         spec:fetch; for:/
+text:URL;           type:interface;   spec:url
+spec:html; type:dfn; for:/; text:same site
+</pre>
+
+<div class="non-normative">
+
+<h2 id="intro">Introduction</h2>
+
+<em>This section is non-normative.</em>
+
+A session cookie is a bearer credential: whoever holds it is signed in. Infostealer malware copies
+browser cookie stores wholesale, together with saved passwords, and sells or uses the sessions
+directly, which bypasses passwords and second factors alike. The correct response is to terminate
+every session the attacker might hold, at every site where the user was signed in.
+
+Two obstacles stand in the way:
+
+1.  Changing a password does not reliably terminate existing sessions. Some sites sign out
+    everywhere on a password change, many do not, and users and tools cannot tell which.
+2.  The page where sessions are listed and terminated is buried in a different place at every site
+    ("Security", "Devices", "Where you're logged in", "Apps and sessions", ...). A victim with
+    accounts at dozens of sites has to hunt for each one, under stress, and tools that try to help
+    need hand-maintained per-site knowledge that goes stale.
+
+[[CHANGE-PASSWORD-URL]] solved the second problem for password changes with a single well-known URL.
+This specification does the same for sessions: sites redirect `/.well-known/manage-sessions` to the
+page where the user can see their sessions and sign out of all of them. Password managers can then
+offer "sign out everywhere" next to "change password" for every saved account; browsers can link it
+from their compromised-credential warnings; incident-response tools can walk a victim through every
+site found in a stolen cookie store.
+
+This specification only makes the page discoverable. It defines no API that terminates sessions:
+termination stays behind the site's own user interface and re-authentication. Enterprise identity
+providers already have machine-to-machine revocation, see [[#out-of-scope]].
+
+</div>
+
+<h2 id="infra">Infrastructure</h2>
+
+This specification depends on the Infra Standard. [[!INFRA]]
+
+This specification uses terminology from the
+Fetch,
+HTML,
+HTTP, and
+URL standards. [[!FETCH]] [[!HTML]] [[!HTTP-SEMANTICS]] [[!URL]]
+
+A <dfn>session</dfn> is any state held by a site that lets a client act as a signed-in user without
+presenting the user's primary credentials again: session cookies, "remember me" cookies, and refresh
+or access tokens the site issued to its own first-party clients (web, mobile, desktop).
+
+A <dfn>session management page</dfn> is a page of a site on which a signed-in user can review their
+[=sessions=] and terminate them.
+
+<h2 id="semantics">Manage Sessions URLs</h2>
+
+A <dfn export>manage sessions url</dfn> of an [=origin=] is a URL that points to a resource that
+clients can use to discover where a user should go to review and terminate their [=sessions=] on
+[=origin=].
+
+Given an |origin|, clients <dfn export>generate a manage sessions url</dfn> by running these steps:
+
+1.  If |origin| is not a [=potentially trustworthy origin=], return failure.
+
+2.  Assert: |origin| is a [=tuple origin=].
+
+3.  Let |url| be a new {{URL}} with values set as follows:
+
+    :   [=url/scheme=]
+    ::  |origin|'s [=origin/scheme=]
+    :   [=url/host=]
+    ::  |origin|'s [=origin/host=]
+    :   [=url/port=]
+    ::  |origin|'s [=origin/port=]
+    :   [=url/path=]
+    ::  « ".well-known", "manage-sessions" ».
+
+4.  Return |url|.
+
+<p class=example>The manage sessions url for origin `"https://example.com/"` is
+`"https://example.com/.well-known/manage-sessions"`.
+
+<h3 id="server">Server requirements</h3>
+
+Servers should redirect HTTP [=requests=] for an [=origin's=] [=manage sessions url=] to the
+origin's [=session management page=] by returning a [=response=] with a [=redirect status=] of 302,
+303, or 307, and a [=Location=] header. [[!FETCH]] [[!HTTP-SEMANTICS]] If necessary, servers may
+instead respond with an HTML document containing an <{meta/http-equiv}> pragma directive in the
+[=refresh state=]. [[!HTML]]
+
+The redirect target must be [=same site=] with the [=origin=] of the [=manage sessions url=].
+
+Note: Sites whose accounts are managed on a different site (for example `example.com` accounts
+managed at `accounts.example-id.com`) can still advertise the URL; clients treat a cross-site target
+as described in [[#client]], so that the user is warned before entering credentials elsewhere.
+
+Servers must not locate the [=session management page=] at the [=manage sessions url=] itself, per
+[[WELL-KNOWN#section-1.1|RFC8615 §1.1 Appropriate Use of Well-Known URIs]].
+
+A request for the [=manage sessions url=], and the navigation it leads to, must not terminate any
+[=session=]. Termination must only happen as a result of an explicit user action on the
+[=session management page=], submitted with a method other than `GET` and protected against
+cross-site request forgery.
+
+Note: Without this requirement any page could sign users out of any site by embedding the URL.
+
+<h3 id="page">Session management page requirements</h3>
+
+The [=session management page=] that the [=manage sessions url=] redirects to:
+
+1.  Must offer a single action that terminates every [=session=] of the account other than the
+    current one. It should also offer to terminate sessions individually, and should list each
+    session with enough information (device or client type, approximate location, last activity)
+    for the user to recognize sessions that are not theirs.
+
+2.  Must require the user to re-authenticate (with the account's strongest available method) before
+    terminating sessions, unless the user authenticated very recently.
+
+    Note: A stolen session cookie gives the attacker access to this page too. Without
+    re-authentication, an attacker who acts first could sign the legitimate user out instead.
+
+3.  Must invalidate terminated [=sessions=] on the server: after termination, a request presenting a
+    terminated session's cookie or token must be treated as unauthenticated. Deleting cookies on the
+    client does not meet this requirement.
+
+4.  Should make termination take effect immediately. If propagation takes time (for example for
+    access tokens that remain valid until they expire), the page must state the maximum delay.
+
+5.  Should tell the user what termination does not cover, for example passwords, third-party
+    applications authorized through OAuth, app-specific passwords, API keys or SSH keys, and should
+    link to the places where those are managed.
+
+If the user is not signed in, the site should send them to sign in and then continue to the
+[=session management page=].
+
+<h3 id="client">Client requirements</h3>
+
+Clients include password managers, browsers, and security or incident-response tools.
+
+Clients must handle redirects when requesting a [=manage sessions url=], and should handle
+<{meta/http-equiv}> refresh redirects. Clients must handle [=ok status=] responses when requesting a
+[=manage sessions url=].
+
+Before advertising that a site supports this specification, clients should
+[=test the reliability of an origin's response status codes=] [[!RESPONSE-CODE-RELIABILITY]], and
+should treat an origin whose status codes are unreliable as not supporting it.
+
+When probing whether an origin supports this specification without the user navigating, clients
+must send the request with [=request/credentials mode=] `"omit"`.
+
+If the final URL after redirects is not [=same site=] with the [=origin=], clients should show the
+user the final site before the user signs in there.
+
+Clients should open the [=manage sessions url=] in a top-level browsing context that the user can
+see, and must not automate actions on the [=session management page=] without the user's consent.
+
+<h2 id="security">Security considerations</h2>
+
+<em>This section is non-normative.</em>
+
+<dl>
+<dt>Sign-out attacks</dt>
+<dd>A URL that signed users out on `GET` would let any page force sign-outs. [[#server]] forbids
+termination on the request for the URL and requires a non-`GET`, CSRF-protected user action.</dd>
+
+<dt>Attacker racing the victim</dt>
+<dd>The attacker holding a stolen session can reach the same page. Re-authentication before
+termination ([[#page]]) prevents the attacker from using it against the victim, as long as the
+attacker does not also hold the primary credentials. When infostealers also exfiltrate saved
+passwords, users need to change the password and terminate sessions together; sites are encouraged
+to offer "terminate all other sessions" as part of the password change flow.</dd>
+
+<dt>Phishing and open redirects</dt>
+<dd>The redirect is chosen by the site, as for [[CHANGE-PASSWORD-URL]]. A compromised or malicious
+site can already phish its own users. Requiring a [=same site=] target, and warning on cross-site
+targets, keeps the URL from becoming a new way to send users to an unrelated sign-in page.</dd>
+
+<dt>Bound sessions</dt>
+<dd>Sessions bound to a device key, such as [[DBSC]], resist cookie theft. They still benefit from
+this specification: bound sessions on a compromised device remain usable by malware running on that
+device, and users still need to find where to terminate them.</dd>
+</dl>
+
+<h2 id="privacy">Privacy considerations</h2>
+
+<em>This section is non-normative.</em>
+
+The URL reveals only that a site offers a session management page, which is already visible to any
+user. Probing it with credentials omitted reveals nothing about the user. The specification adds no
+storage, identifiers or cross-site communication.
+
+<h2 id="out-of-scope">Relationship to other work</h2>
+
+<em>This section is non-normative.</em>
+
+* [[CHANGE-PASSWORD-URL]] and [[PASSKEY-ENDPOINTS]] make other account-management pages
+    discoverable. A site supporting all three lets a client offer, for every saved account: change
+    the password, enroll or manage passkeys, and sign out everywhere.
+* A future machine-readable extension could describe whether a password change terminates
+    sessions, the maximum propagation delay, and an endpoint for programmatic termination. It is out
+    of scope here: programmatic termination by a third party needs an authorization model that does
+    not yet exist for consumer accounts.
+* Enterprise deployments already have machine-to-machine revocation:
+    [[GLOBAL-TOKEN-REVOCATION]] lets an identity provider ask an application to revoke all of a
+    user's sessions, and the `session-revoked` event of [[CAEP]] propagates revocation between
+    providers. This specification complements them for consumer accounts, where the user is the
+    only party able to act.
+
+<h2 id="examples">Examples</h2>
+
+<em>This section is non-normative.</em>
+
+<div class=example>
+A request for the manage sessions URL and the redirect:
+
+<pre>
+GET /.well-known/manage-sessions HTTP/1.1
+Host: example.com
+
+HTTP/1.1 302 Found
+Location: https://example.com/account/security/sessions
+</pre>
+</div>
+
+<div class=example>
+A static host without redirect support:
+
+<pre highlight=html>
+&lt;!doctype html>
+&lt;meta http-equiv="refresh" content="0;url=https://example.com/account/security/sessions">
+</pre>
+</div>
+
+<div class=example>
+A password manager, after a breach alert for an account at `example.com`, shows two buttons next to
+the saved login: "Change password" (opening `https://example.com/.well-known/change-password`) and
+"Sign out everywhere" (opening `https://example.com/.well-known/manage-sessions`).
+</div>
+
+<div class=example>
+An incident-response tool, given a copy of a compromised browser profile, lists the sites for which
+session cookies were present and opens each site's manage sessions URL in turn on a clean device.
+</div>
+
+<h2 id="iana">IANA considerations</h2>
+
+<h3 id="the-manage-sessions-well-known-uri">The `manage-sessions` well-known URI</h3>
+
+This document defines the “`.well-known`” URI `manage-sessions`.
+This registration will be submitted for review, approval, and registration with IANA using the
+template defined in [[!WELL-KNOWN]] as follows:
+
+: URI suffix
+:: manage-sessions
+
+: Change controller
+:: W3C
+
+: Specification document(s)
+:: This document is the relevant specification. (See [[#semantics]])
+
+: Status
+:: provisional
+
+: Related information:
+:: None.
+
+<h2 id="acknowledgements" class="no-num">Acknowledgements</h2>
+
+This specification follows the design of [[CHANGE-PASSWORD-URL]] by Ricky Mondello and Theresa
+O'Connor, and of [[PASSKEY-ENDPOINTS]] by Tim Cappalli and Matthew Miller.
