@@ -44,6 +44,9 @@ them but never performs them.
    Checked 2026-12-12: KTH is not on <https://www.w3.org/membership/list/> (310 members), so the
    operator joins as an individual and signs the CLA on their own behalf; W3C staff may review the
    request (<https://www.w3.org/community/about/process/guidelines-for-evaluating-individual-requests-to-participate-in-a-group/>).
+   ✅ 2026-12-12: done (operator); "Martin Monperrus" is on
+   <https://www.w3.org/groups/cg/wicg/participants>. The GitHub link is the operator's word (not
+   publicly checkable).
 3. [agent, after decision 2] `gh repo edit --visibility public`, enable GitHub Pages from the built
    `index.html` (a CI workflow that runs `make` and deploys), check
    <https://monperrus.github.io/well-known-manage-sessions/> renders. → URL works.
