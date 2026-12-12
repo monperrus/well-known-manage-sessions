@@ -44,38 +44,54 @@
    <wellknown-uri-review@ietf.org> (RFC 8615 §3.1, <https://www.rfc-editor.org/rfc/rfc8615#section-3.1>),
    status "provisional" until the spec is on the Recommendation track.
 
-## Draft proposal issue (not posted)
+## Proposal issue (not posted)
 
-Title: **A well-known URL for managing sessions (`/.well-known/manage-sessions`)**
+Filled-in WICG/proposals issue template ("Introduction", "Feedback").
 
-> **Problem.** Infostealer malware copies browser cookie stores, and stolen session cookies let
-> attackers into accounts without passwords or second factors. Victims have to terminate every
-> session at every site where they were signed in. Today this is a manual hunt: each site hides its
-> "where you're signed in" page in a different place, and changing the password does not reliably end
-> existing sessions (some sites do, many don't). Tools that try to help (password managers, breach
-> alerts, incident responders) need hand-maintained per-site knowledge that goes stale.
->
-> **Proposal.** Mirror `/.well-known/change-password`: sites redirect `/.well-known/manage-sessions`
-> to the page where a signed-in user reviews their sessions and terminates them. Requirements on
-> that page: a single "terminate all other sessions" action, re-authentication before terminating,
-> server-side invalidation (a terminated cookie must be refused afterwards), no action on `GET`
-> (no forced sign-outs), and a same-site redirect target. Clients use the same status-code
-> reliability check as change-password, and discount redirects that every path gets (`example.com`
-> to `www.example.com`, or to a sign-in page): without that, all 14 hits of a first survey were false
-> positives.
->
-> **Use cases.** A password manager shows "Sign out everywhere" next to "Change password" for every
-> saved login after a breach alert; a browser links it from its compromised-credential warning; an
-> incident-response tool walks a victim through every site found in a stolen cookie store.
->
-> **Out of scope.** Programmatic termination by a third party. Enterprise identity providers already
-> have it (OAuth Global Token Revocation, OpenID CAEP `session-revoked`); consumer accounts have no
-> authorization model for it, so this proposal only makes the page discoverable.
->
-> **Deployment today.** None: on 2026-12-12 a probe of 53 websites (31 with reliable status codes)
-> found 0 with `manage-sessions`, 2 with `change-password` and 1 with `passkey-endpoints`.
->
-> **Draft spec:** <https://monperrus.github.io/well-known-manage-sessions/> (Bikeshed source in the
-> same repository); explainer, alternatives and security/privacy self-review in its
-> [README](https://github.com/monperrus/well-known-manage-sessions#explainer). Feedback welcome, especially from browser and password-manager vendors and from
-> sites that would deploy it.
+Title: `A well-known URL for managing sessions (/.well-known/manage-sessions)`
+
+Body:
+
+````markdown
+## Introduction
+
+Infostealer malware copies browser cookie stores, and stolen session cookies let attackers into
+accounts without passwords or second factors. Victims have to terminate every session at every site
+where they were signed in. Today this is a manual hunt: each site hides its "where you're signed in"
+page in a different place, and changing the password does not reliably end existing sessions (some
+sites do, many don't). Tools that try to help (password managers, breach alerts, incident
+responders) need hand-maintained per-site knowledge that goes stale.
+
+**Proposal.** Mirror `/.well-known/change-password`: sites redirect `/.well-known/manage-sessions`
+to the page where a signed-in user reviews their sessions and terminates them. Requirements on that
+page: a single "terminate all other sessions" action, re-authentication before terminating,
+server-side invalidation (a terminated cookie must be refused afterwards), no action on `GET` (no
+forced sign-outs), and a same-site redirect target. Clients use the same status-code reliability
+check as change-password, and discount redirects that every path gets (`example.com` to
+`www.example.com`, or to a sign-in page): without that, all 14 hits of a first survey were false
+positives.
+
+**Use cases.** A password manager shows "Sign out everywhere" next to "Change password" for every
+saved login after a breach alert; a browser links it from its compromised-credential warning; an
+incident-response tool walks a victim through every site found in a stolen cookie store.
+
+**Out of scope.** Programmatic termination by a third party. Enterprise identity providers already
+have it (OAuth Global Token Revocation, OpenID CAEP `session-revoked`); consumer accounts have no
+authorization model for it, so this proposal only makes the page discoverable.
+
+**Deployment today.** None: on 2026-12-12 a probe of 53 websites (31 with reliable status codes)
+found 0 with `manage-sessions`, 2 with `change-password` and 1 with `passkey-endpoints`.
+
+**Draft spec:** <https://monperrus.github.io/well-known-manage-sessions/>
+
+[Read the complete Explainer][explainer].
+
+Feedback is especially welcome from browser and password-manager vendors and from sites that would
+deploy it. Suggested label: Category: Security.
+
+## Feedback
+
+I welcome feedback in this thread, but encourage you to file bugs against [the Explainer][explainer].
+
+[explainer]: https://github.com/monperrus/well-known-manage-sessions#explainer "A Well-Known URL for Managing Sessions: explainer"
+````
