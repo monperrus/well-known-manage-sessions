@@ -4,8 +4,8 @@ Shortname: manage-sessions-url
 Level: None
 Status: w3c/UD
 Group: WICG
-Repository: monperrus/well-known-sign-out-everywhere
-URL: https://monperrus.github.io/well-known-sign-out-everywhere/
+Repository: monperrus/well-known-manage-sessions
+URL: https://monperrus.github.io/well-known-manage-sessions/
 Editor: Martin Monperrus, KTH Royal Institute of Technology https://www.kth.se/, martin.monperrus@gmail.com
 Abstract: This specification defines a well-known URL that sites can use
  to make the page where users review and terminate their signed-in
@@ -226,6 +226,16 @@ Clients must handle redirects when requesting a [=manage sessions url=], and sho
 Before advertising that a site supports this specification, clients should
 [=test the reliability of an origin's response status codes=] [[!RESPONSE-CODE-RELIABILITY]], and
 should treat an origin whose status codes are unreliable as not supporting it.
+
+Two kinds of redirect do not show support, and clients probing for it should discount them:
+
+1.  A redirect to the same path on another origin or with a trailing slash (for example from
+    `https://example.com/.well-known/manage-sessions` to
+    `https://www.example.com/.well-known/manage-sessions`), which many hosts apply to every path.
+    Clients should follow such redirects and evaluate the response of the URL they lead to.
+2.  A redirect to the same URL as the request for a path that cannot exist (the request made to
+    [=test the reliability of an origin's response status codes=]), typically a sign-in page that
+    every unknown path leads to when signed out.
 
 When probing whether an origin supports this specification without the user navigating, clients
 must send the request with [=request/credentials mode=] `"omit"`.

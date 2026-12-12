@@ -6,22 +6,21 @@ Mark each step done here, with the date and the evidence (link, commit, issue nu
 ## State on 2026-12-12
 
 - `index.bs` builds with Bikeshed at `--die-on=warning` (`make`). Status `w3c/UD`, unofficial draft.
-- Repository is **public** (since 2026-12-12): `github.com/monperrus/well-known-sign-out-everywhere`;
+- Repository is **public** (since 2026-12-12): `github.com/monperrus/well-known-manage-sessions`;
   CI (`.github/workflows/pages.yml`) builds every push to `main` and deploys it to
-  <https://monperrus.github.io/well-known-sign-out-everywhere/>. Nothing has been posted anywhere;
+  <https://monperrus.github.io/well-known-manage-sessions/>. Nothing has been posted anywhere;
   the proposal text in PROPOSING.md is a draft.
 - Prior art searched (IANA registry, WICG/proposals, w3c/webappsec, IETF datatracker, GitHub): none.
-- Name chosen by the drafting agent: `manage-sessions` (rationale in README.md). The operator first
-  asked for `sign-out-everywhere`; the name is not yet confirmed by the operator.
+- Name: `manage-sessions` (rationale in README.md), confirmed by the operator on 2026-12-12; the
+  GitHub repository is `well-known-manage-sessions`, the local checkout keeps its old directory name.
 - Related work in sibling repositories (for context, not part of this hand-off):
-  - `../password-rotation/well-known.py` already probes `change-password` and `passkey-endpoints` with
-    the spec's reliability check; it is the natural client to probe `manage-sessions` too.
+  - `../password-rotation/well-known.py` (private repository) is the reference client: it probes
+    `change-password`, `passkey-endpoints` and `manage-sessions` with the spec's client rules.
   - `../infostealer-experiments/plan-session-revocation.md` (`signout`) would consume the URL.
 
 ## Decisions the operator must take first (blocking)
 
-1. Name: `manage-sessions` or `sign-out-everywhere`. If the latter, rename in `index.bs`
-   (Title, Shortname, every URL, IANA template), README.md, PROPOSING.md.
+1. ✅ 2026-12-12: name `manage-sessions`; repository renamed to `well-known-manage-sessions`.
 2. ✅ 2026-12-12: operator approved making the repository public.
 3. ✅ 2026-12-12: editor line is "Martin Monperrus, KTH Royal Institute of Technology,
    martin.monperrus@gmail.com" (commit 604ea38).
@@ -44,15 +43,21 @@ them but never performs them.
    Agreement; check whether the employer is a W3C member (PROPOSING.md steps 1–2).
 3. [agent, after decision 2] `gh repo edit --visibility public`, enable GitHub Pages from the built
    `index.html` (a CI workflow that runs `make` and deploys), check
-   <https://monperrus.github.io/well-known-sign-out-everywhere/> renders. → URL works.
+   <https://monperrus.github.io/well-known-manage-sessions/> renders. → URL works.
    ✅ 2026-12-12: public, Pages from workflow (commit 0b68a0e); the URL returns 200 with the spec
    title and editor email.
 4. [agent] Reference client: add `manage-sessions` to `../password-rotation/well-known.py` (same
    reliability check), run it on the sites of `rotation-knowledge.json`. → expected result today:
    none support it; this becomes the "deployment: 0 sites" baseline quoted in the proposal.
+   ✅ 2026-12-12: password-rotation commits 3eb6dda (probe) and 0a4e276 (discount redirects that
+   keep the path or go where any unknown path goes: without it 13 of the 14 hits were false
+   positives; the rule is now in the spec's client requirements). 53 origins, 31 reliable:
+   0 `manage-sessions`, 2 `change-password`, 1 `passkey-endpoints`.
+   Quoted in README.md and PROPOSING.md.
 5. [agent] Explainer section in README.md (WICG expects one): user problem, proposed solution,
    alternatives considered, security/privacy self-review answers
    (<https://www.w3.org/TR/security-privacy-questionnaire/>).
+   ✅ 2026-12-12: README.md "Explainer" section.
 6. [human] File the proposal issue at <https://github.com/WICG/proposals/issues/new/choose> with the
    text from PROPOSING.md (updated with steps 3–5). → record the issue number here.
 7. [human, agent drafts the messages] Ask for implementer interest: mozilla/standards-positions and

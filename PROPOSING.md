@@ -22,7 +22,7 @@
    <https://www.w3.org/community/wicg/> → "Join this group".
    Check first whether your employer is a W3C member (then contributions go through its AC rep).
 3. Make the spec and README public, and publish the built spec with GitHub Pages: done; CI deploys
-   every push to `main` to <https://monperrus.github.io/well-known-sign-out-everywhere/>.
+   every push to `main` to <https://monperrus.github.io/well-known-manage-sessions/>.
 4. File the proposal issue at <https://github.com/WICG/proposals/issues/new/choose> with label
    "Category: Security", using the text below.
 5. Gather support from potential implementers on that issue. WICG chairs adopt a proposal once there
@@ -70,6 +70,10 @@ Title: **A well-known URL for managing sessions (`/.well-known/manage-sessions`)
 > have it (OAuth Global Token Revocation, OpenID CAEP `session-revoked`); consumer accounts have no
 > authorization model for it, so this proposal only makes the page discoverable.
 >
-> **Draft spec:** <https://monperrus.github.io/well-known-sign-out-everywhere/> (Bikeshed source in the
-> same repository). Feedback welcome, especially from browser and password-manager vendors and from
+> **Deployment today.** None: on 2026-12-12 a probe of 53 websites (31 with reliable status codes)
+> found 0 with `manage-sessions`, 2 with `change-password` and 1 with `passkey-endpoints`.
+>
+> **Draft spec:** <https://monperrus.github.io/well-known-manage-sessions/> (Bikeshed source in the
+> same repository); explainer, alternatives and security/privacy self-review in its
+> [README](https://github.com/monperrus/well-known-manage-sessions#explainer). Feedback welcome, especially from browser and password-manager vendors and from
 > sites that would deploy it.
