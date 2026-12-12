@@ -6,7 +6,7 @@ Status: w3c/UD
 Group: WICG
 Repository: monperrus/well-known-sign-out-everywhere
 URL: https://monperrus.github.io/well-known-sign-out-everywhere/
-Editor: Martin Monperrus, KTH Royal Institute of Technology https://www.kth.se/
+Editor: Martin Monperrus, KTH Royal Institute of Technology https://www.kth.se/, martin.monperrus@gmail.com
 Abstract: This specification defines a well-known URL that sites can use
  to make the page where users review and terminate their signed-in
  sessions discoverable by tools. After session cookies are stolen, for
