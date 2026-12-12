@@ -21,8 +21,8 @@
 2. Join WICG (accepting the W3C Community Contributor License Agreement):
    <https://www.w3.org/community/wicg/> → "Join this group".
    Check first whether your employer is a W3C member (then contributions go through its AC rep).
-3. Make the spec and README public: this repo is private today (`gh repo edit --visibility public`),
-   and publish the built spec with GitHub Pages.
+3. Make the spec and README public, and publish the built spec with GitHub Pages: done; CI deploys
+   every push to `main` to <https://monperrus.github.io/well-known-sign-out-everywhere/>.
 4. File the proposal issue at <https://github.com/WICG/proposals/issues/new/choose> with label
    "Category: Security", using the text below.
 5. Gather support from potential implementers on that issue. WICG chairs adopt a proposal once there

@@ -6,8 +6,10 @@ Mark each step done here, with the date and the evidence (link, commit, issue nu
 ## State on 2026-12-12
 
 - `index.bs` builds with Bikeshed at `--die-on=warning` (`make`). Status `w3c/UD`, unofficial draft.
-- Repository is **private**: `github.com/monperrus/well-known-sign-out-everywhere`. Nothing has been
-  posted anywhere; the proposal text in PROPOSING.md is a draft.
+- Repository is **public** (since 2026-12-12): `github.com/monperrus/well-known-sign-out-everywhere`;
+  CI (`.github/workflows/pages.yml`) builds every push to `main` and deploys it to
+  <https://monperrus.github.io/well-known-sign-out-everywhere/>. Nothing has been posted anywhere;
+  the proposal text in PROPOSING.md is a draft.
 - Prior art searched (IANA registry, WICG/proposals, w3c/webappsec, IETF datatracker, GitHub): none.
 - Name chosen by the drafting agent: `manage-sessions` (rationale in README.md). The operator first
   asked for `sign-out-everywhere`; the name is not yet confirmed by the operator.
@@ -20,8 +22,9 @@ Mark each step done here, with the date and the evidence (link, commit, issue nu
 
 1. Name: `manage-sessions` or `sign-out-everywhere`. If the latter, rename in `index.bs`
    (Title, Shortname, every URL, IANA template), README.md, PROPOSING.md.
-2. Making the repository public (step 3 below publishes the operator's name as the proposer).
-3. Editor line in `index.bs`: name, affiliation (KTH?) and email to show publicly.
+2. ✅ 2026-12-12: operator approved making the repository public.
+3. ✅ 2026-12-12: editor line is "Martin Monperrus, KTH Royal Institute of Technology,
+   martin.monperrus@gmail.com" (commit 604ea38).
 
 ## Steps
 
@@ -42,6 +45,8 @@ them but never performs them.
 3. [agent, after decision 2] `gh repo edit --visibility public`, enable GitHub Pages from the built
    `index.html` (a CI workflow that runs `make` and deploys), check
    <https://monperrus.github.io/well-known-sign-out-everywhere/> renders. → URL works.
+   ✅ 2026-12-12: public, Pages from workflow (commit 0b68a0e); the URL returns 200 with the spec
+   title and editor email.
 4. [agent] Reference client: add `manage-sessions` to `../password-rotation/well-known.py` (same
    reliability check), run it on the sites of `rotation-knowledge.json`. → expected result today:
    none support it; this becomes the "deployment: 0 sites" baseline quoted in the proposal.

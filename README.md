@@ -10,6 +10,8 @@ Motivation: infostealer malware steals session cookies, which bypass passwords a
 A password change does not reliably end existing sessions, and every site hides its session page
 in a different place.
 
+Rendered spec: <https://monperrus.github.io/well-known-sign-out-everywhere/>.
+
 Status: unofficial draft, not yet proposed. [PROPOSING.md](PROPOSING.md) lists the steps and holds
 the draft proposal text.
 
@@ -27,6 +29,9 @@ the draft proposal text.
 ```bash
 make            # uvx bikeshed --die-on=warning spec index.bs index.html
 ```
+
+CI runs the same `make` on every push and pull request; pushes to `main` deploy `index.html` to
+GitHub Pages.
 
 ## Prior art checked (2026-12-12)
 
