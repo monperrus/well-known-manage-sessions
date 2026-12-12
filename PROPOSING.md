@@ -17,7 +17,7 @@
 
 ## Steps
 
-1. W3C account: <https://www.w3.org/accounts/request>, link GitHub to it.
+1. W3C account: create one from <https://www.w3.org/users/myprofile> (sign-up link there), and link your GitHub account to it.
 2. Join WICG (accepting the W3C Community Contributor License Agreement):
    <https://www.w3.org/community/wicg/> → "Join this group".
    Check first whether your employer is a W3C member (then contributions go through its AC rep).
