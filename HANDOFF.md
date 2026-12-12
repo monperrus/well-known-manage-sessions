@@ -41,6 +41,9 @@ them but never performs them.
    end sessions. Re-run before step 6 if it is more than a month later.
 2. [human] W3C account linked to GitHub; join WICG, accepting the W3C Community Contributor License
    Agreement; check whether the employer is a W3C member (PROPOSING.md steps 1–2).
+   Checked 2026-12-12: KTH is not on <https://www.w3.org/membership/list/> (310 members), so the
+   operator joins as an individual and signs the CLA on their own behalf; W3C staff may review the
+   request (<https://www.w3.org/community/about/process/guidelines-for-evaluating-individual-requests-to-participate-in-a-group/>).
 3. [agent, after decision 2] `gh repo edit --visibility public`, enable GitHub Pages from the built
    `index.html` (a CI workflow that runs `make` and deploys), check
    <https://monperrus.github.io/well-known-manage-sessions/> renders. → URL works.
