@@ -50,7 +50,7 @@ them but never performs them.
    reliability check), run it on the sites of `rotation-knowledge.json`. → expected result today:
    none support it; this becomes the "deployment: 0 sites" baseline quoted in the proposal.
    ✅ 2026-12-12: password-rotation commits 3eb6dda (probe) and 0a4e276 (discount redirects that
-   keep the path or go where any unknown path goes: without it 13 of the 14 hits were false
+   keep the path or go where any unknown path goes: without it all 14 hits were false
    positives; the rule is now in the spec's client requirements). 53 origins, 31 reliable:
    0 `manage-sessions`, 2 `change-password`, 1 `passkey-endpoints`.
    Quoted in README.md and PROPOSING.md.
