@@ -8,8 +8,9 @@ Mark each step done here, with the date and the evidence (link, commit, issue nu
 - `index.bs` builds with Bikeshed at `--die-on=warning` (`make`). Status `w3c/UD`, unofficial draft.
 - Repository is **public** (since 2026-12-12): `github.com/monperrus/well-known-manage-sessions`;
   CI (`.github/workflows/pages.yml`) builds every push to `main` and deploys it to
-  <https://monperrus.github.io/well-known-manage-sessions/>. Nothing has been posted anywhere;
-  the proposal text in PROPOSING.md is a draft.
+  <https://monperrus.github.io/well-known-manage-sessions/>.
+- Proposal filed: <https://github.com/WICG/proposals/issues/327> (2026-12-12). Outreach messages are
+  drafted, unsent, in OUTREACH.md.
 - Prior art searched (IANA registry, WICG/proposals, w3c/webappsec, IETF datatracker, GitHub): none.
 - Name: `manage-sessions` (rationale in EXPLAINER.md), confirmed by the operator on 2026-12-12; the
   GitHub repository is `well-known-manage-sessions`, the local checkout keeps its old directory name.
@@ -66,12 +67,18 @@ them but never performs them.
    ✅ 2026-12-12: EXPLAINER.md.
 6. [human] File the proposal issue at <https://github.com/WICG/proposals/issues/new/choose> with the
    text from PROPOSING.md (updated with steps 3–5). → record the issue number here.
+   ✅ 2026-12-12: WICG/proposals#327, filed by the operator.
 7. [human, agent drafts the messages] Ask for implementer interest: mozilla/standards-positions and
-   WebKit/standards-positions issues; password-manager vendors (Bitwarden is open source: an issue on
-   its clients repository is the cheapest first signal); editors of change-password and
-   passkey-endpoints; post to public-webappsec@w3.org (PROPOSING.md steps 5–6).
+   WebKit/standards-positions issues; password-manager vendors (Bitwarden takes feature requests on
+   its community forum, not as GitHub issues); editors of change-password and passkey-endpoints;
+   post to public-webappsec@w3.org (PROPOSING.md steps 5–6).
+   2026-12-12: all five drafted in OUTREACH.md, with the order to send them; none sent.
 8. [agent] Track responses weekly with a `sched` job (project `well-known-sign-out-everywhere`) that
    lists new comments on the issues above; silent when none.
+   ✅ 2026-12-12: `track-responses.py` reads `tracked-issues.txt`; sched job `s-7d18e8d4`
+   (`manage-sessions-responses`, Mondays 09:00) notifies `claude:@well-known-manage-sessions` only when
+   it prints something. Whoever is woken: record the response in EXPLAINER.md "Stakeholder
+   feedback", draft a reply for the operator, and say whether it counts toward "Done when".
 9. After adoption by WICG chairs: repository transfer to WICG, then WebAppSec; IANA registration
    email (PROPOSING.md steps 7–8).
 

@@ -103,7 +103,8 @@ Privacy](https://www.w3.org/TR/security-privacy-questionnaire/):
 
 ## Stakeholder feedback
 
-None yet: the proposal has not been posted. [PROPOSING.md](PROPOSING.md) lists whom to ask.
+Proposed on 2026-12-12 as [WICG/proposals#327](https://github.com/WICG/proposals/issues/327); no
+responses yet. [PROPOSING.md](PROPOSING.md) lists whom to ask.
 
 ## Choice of name: `manage-sessions`, not `sign-out-everywhere`
 

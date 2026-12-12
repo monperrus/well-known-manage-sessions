@@ -44,7 +44,7 @@
    <wellknown-uri-review@ietf.org> (RFC 8615 §3.1, <https://www.rfc-editor.org/rfc/rfc8615#section-3.1>),
    status "provisional" until the spec is on the Recommendation track.
 
-## Proposal issue (not posted)
+## Proposal issue (posted as [WICG/proposals#327](https://github.com/WICG/proposals/issues/327))
 
 Filled-in WICG/proposals issue template ("Introduction", "Feedback").
 
