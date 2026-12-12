@@ -60,7 +60,9 @@ Title: **A well-known URL for managing sessions (`/.well-known/manage-sessions`)
 > that page: a single "terminate all other sessions" action, re-authentication before terminating,
 > server-side invalidation (a terminated cookie must be refused afterwards), no action on `GET`
 > (no forced sign-outs), and a same-site redirect target. Clients use the same status-code
-> reliability check as change-password.
+> reliability check as change-password, and discount redirects that every path gets (`example.com`
+> to `www.example.com`, or to a sign-in page): without that, all 14 hits of a first survey were false
+> positives.
 >
 > **Use cases.** A password manager shows "Sign out everywhere" next to "Change password" for every
 > saved login after a breach alert; a browser links it from its compromised-credential warning; an
