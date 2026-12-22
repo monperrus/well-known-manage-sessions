@@ -1,6 +1,2 @@
 [roles."well-known-manage-sessions"]
-scope = """
-The /.well-known/manage-sessions proposal: the draft and explainer, HANDOFF.md, OUTREACH.md, and the responses to
-WICG/proposals#327 (sched manage-sessions-responses).
-Not: sending outreach in the operator's name, nor the clients of the URL in other repos.
-Finished when the proposal is adopted by a standards group or abandoned."""
+scope = "Maintain the manage-sessions draft and explainer; track responses to WICG/proposals#327; draft outreach and replies for the operator to send"
